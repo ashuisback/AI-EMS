@@ -21,15 +21,24 @@ from services.mode_manager import ModeManager
 
 app = FastAPI(title="AI-EMS Backend", version="1.0.0")
 
-# CORS middleware
+# CORS middleware - Allow localhost and Vercel deployments
+allowed_origins = [
+    "http://localhost:3000",
+    "http://localhost:5173",
+]
+
+# Add Vercel domain from environment variable if set
+if os.environ.get("VERCEL_URL"):
+    vercel_url = os.environ.get("VERCEL_URL")
+    allowed_origins.append(f"https://{vercel_url}")
+elif os.environ.get("ALLOWED_ORIGINS"):
+    # Allow comma-separated list of origins
+    allowed_origins.extend([origin.strip() for origin in os.environ.get("ALLOWED_ORIGINS").split(",")])
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://localhost:5173",
-        # Allow all Vercel deployments - will be updated with actual domain after deployment
-        os.environ.get("ALLOWED_ORIGINS", "").split(",") if os.environ.get("ALLOWED_ORIGINS") else [],
-    ] + (["https://*.vercel.app"] if not os.environ.get("ALLOWED_ORIGINS") else []),
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",  # Allow all *.vercel.app domains
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
