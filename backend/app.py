@@ -77,6 +77,12 @@ async def root():
     return {"message": "AI-EMS Backend API", "status": "running"}
 
 
+@app.get("/health")
+async def health():
+    """Health check endpoint for Railway."""
+    return {"status": "healthy", "service": "AI-EMS Backend"}
+
+
 @app.get("/forecast")
 async def get_forecast():
     """Get 24-hour forecast for solar, wind, and load."""
