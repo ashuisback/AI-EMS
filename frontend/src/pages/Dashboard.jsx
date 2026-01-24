@@ -78,8 +78,10 @@ const Dashboard = () => {
         setDispatch(setpointsData.dispatch)
       }
       setLoading(false)
-    } catch (error) {
-      console.error('Error fetching state:', error)
+      setError(null)
+    } catch (err) {
+      console.error('Error fetching state:', err)
+      setError(err.message || 'Failed to load system state')
       setLoading(false)
     }
   }
