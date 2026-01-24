@@ -7,11 +7,14 @@ class WebSocketService {
     this.reconnectAttempts = 0
     this.maxReconnectAttempts = 5
     this.listeners = []
+    
+    // Get WebSocket URL from environment or use localhost
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+    this.wsUrl = apiUrl.replace('http://', 'ws://').replace('https://', 'wss://') + '/ws'
   }
 
   connect() {
-    const wsUrl = 'ws://localhost:8000/ws'
-    this.ws = new WebSocket(wsUrl)
+    this.ws = new WebSocket(this.wsUrl)
 
     this.ws.onopen = () => {
       console.log('WebSocket connected')
