@@ -91,6 +91,30 @@ const Dashboard = () => {
     )
   }
 
+  if (error) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md">
+          <h3 className="text-lg font-medium text-red-900 mb-2">Error Loading Dashboard</h3>
+          <p className="text-sm text-red-700 mb-4">{error}</p>
+          <p className="text-xs text-red-600 mb-4">
+            API URL: {import.meta.env.VITE_API_URL || 'Not set (using localhost)'}
+          </p>
+          <button
+            onClick={() => {
+              setError(null)
+              setLoading(true)
+              loadState()
+            }}
+            className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   if (!state) {
     return (
       <div className="flex items-center justify-center h-64">
