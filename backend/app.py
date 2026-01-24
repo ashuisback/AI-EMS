@@ -25,9 +25,9 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://localhost:5173",
-        "https://*.vercel.app",  # Allow all Vercel deployments
-        "https://ai-ems.vercel.app",  # Your specific Vercel domain
-    ],
+        # Allow all Vercel deployments - will be updated with actual domain after deployment
+        os.environ.get("ALLOWED_ORIGINS", "").split(",") if os.environ.get("ALLOWED_ORIGINS") else [],
+    ] + (["https://*.vercel.app"] if not os.environ.get("ALLOWED_ORIGINS") else []),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
