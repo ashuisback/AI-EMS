@@ -1,104 +1,112 @@
-# Vercel Deployment Guide for AI-EMS
+# Vercel Deployment Guide
 
-## Frontend Deployment on Vercel
+## 🚀 Quick Deploy to Vercel
 
-### Prerequisites
-1. Vercel account (sign up at https://vercel.com)
-2. GitHub repository connected (already done: https://github.com/ashuisback/AI-EMS)
+Your frontend is now configured for Vercel deployment!
 
 ### Step 1: Deploy Frontend to Vercel
 
-**Option A: Using Vercel CLI**
+**Option A: Using Vercel Dashboard (Recommended)**
+1. Go to https://vercel.com/new
+2. Sign in with GitHub
+3. Click "Import Project"
+4. Select your repository: `ashuisback/AI-EMS`
+5. Configure:
+   - **Framework Preset:** Vite
+   - **Root Directory:** `frontend` (click "Edit" and set to `frontend`)
+   - **Build Command:** `npm run build` (auto-detected)
+   - **Output Directory:** `dist` (auto-detected)
+6. Click "Deploy"
+
+**Option B: Using Vercel CLI**
 ```bash
-cd frontend
 npm install -g vercel
-vercel login
+cd frontend
 vercel
 ```
 
-**Option B: Using Vercel Dashboard**
-1. Go to https://vercel.com/new
-2. Import your GitHub repository: `ashuisback/AI-EMS`
-3. Configure:
-   - **Root Directory:** `frontend`
-   - **Framework Preset:** Vite
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Add Environment Variable:
-   - **Name:** `VITE_API_URL`
-   - **Value:** Your backend URL (see Step 2)
-5. Click "Deploy"
-
 ### Step 2: Deploy Backend (Required!)
 
-Vercel is for frontend only. You need to deploy the backend separately:
+Vercel only hosts frontend. Deploy backend separately:
 
-**Recommended: Railway (Easiest)**
+#### Option A: Railway (Easiest) ⭐ Recommended
 1. Go to https://railway.app
 2. Sign up with GitHub
 3. Click "New Project" → "Deploy from GitHub repo"
 4. Select `ashuisback/AI-EMS`
-5. Set root directory to `backend`
-6. Railway will auto-detect Python and install dependencies
-7. Add start command: `python app.py`
-8. Railway will give you a URL like: `https://your-app.railway.app`
-9. Copy this URL and add it to Vercel as `VITE_API_URL`
+5. Settings:
+   - **Root Directory:** `backend`
+   - Railway auto-detects Python
+6. Add Environment Variable:
+   - **Name:** `ALLOWED_ORIGINS`
+   - **Value:** `https://your-vercel-app.vercel.app` (get this after Step 1)
+7. Railway gives you a URL like: `https://your-app.railway.app`
+8. Copy this URL
 
-**Alternative: Render**
+#### Option B: Render
 1. Go to https://render.com
 2. Create new "Web Service"
-3. Connect GitHub repo
+3. Connect GitHub repo: `ashuisback/AI-EMS`
 4. Settings:
    - **Root Directory:** `backend`
    - **Build Command:** `pip install -r requirements.txt`
    - **Start Command:** `python app.py`
-5. Get the URL and add to Vercel
+5. Add Environment Variable:
+   - **Name:** `ALLOWED_ORIGINS`
+   - **Value:** `https://your-vercel-app.vercel.app`
+6. Get URL and copy it
 
-**Alternative: Fly.io**
-1. Install flyctl: `curl -L https://fly.io/install.sh | sh`
-2. `cd backend`
-3. `fly launch`
-4. Follow prompts
-5. Get URL and add to Vercel
+### Step 3: Connect Frontend to Backend
 
-### Step 3: Update Environment Variables
+1. Go to your Vercel project dashboard
+2. Go to "Settings" → "Environment Variables"
+3. Add:
+   - **Name:** `VITE_API_URL`
+   - **Value:** Your backend URL (from Railway/Render)
+   - **Environment:** Production, Preview, Development (select all)
+4. Click "Save"
+5. Go to "Deployments" → Click "Redeploy" (or push a new commit)
 
-After deploying backend, update Vercel:
-1. Go to your Vercel project settings
-2. Environment Variables
-3. Add/Update:
-   - `VITE_API_URL` = `https://your-backend-url.railway.app` (or Render/Fly.io URL)
-4. Redeploy
+### Step 4: Update Backend CORS
 
-### Step 4: Update WebSocket URL
+After deploying frontend, update backend environment variable:
+- **Name:** `ALLOWED_ORIGINS`
+- **Value:** `https://your-vercel-app.vercel.app`
 
-The WebSocket will automatically use the correct URL based on `VITE_API_URL`.
+Then restart your backend service.
 
-## Quick Deploy Commands
+## ✅ Verification
 
-```bash
-# Install Vercel CLI
-npm install -g vercel
+1. Visit your Vercel URL: `https://your-app.vercel.app`
+2. Open browser console (F12)
+3. Check for API calls to your backend
+4. Test the application features
 
-# Deploy frontend
-cd frontend
-vercel
+## 🔧 Troubleshooting
 
-# Follow prompts:
-# - Link to existing project? No
-# - Project name: ai-ems (or your choice)
-# - Directory: ./
-# - Override settings? No
-```
+**CORS Errors:**
+- Make sure `ALLOWED_ORIGINS` in backend includes your Vercel URL
+- Check backend logs for CORS errors
 
-## Post-Deployment
+**API Not Found:**
+- Verify `VITE_API_URL` is set correctly in Vercel
+- Check that backend is running and accessible
 
-1. Your frontend will be live at: `https://your-app.vercel.app`
-2. Update backend CORS to allow your Vercel domain
-3. Test the application
+**WebSocket Not Working:**
+- WebSocket requires WSS (secure) in production
+- Make sure backend supports WSS connections
+- Check backend logs for WebSocket errors
 
-## Troubleshooting
+## 📝 Notes
 
-- **CORS errors:** Update backend `app.py` to include your Vercel domain
-- **WebSocket not working:** Ensure backend supports WSS (secure WebSocket)
-- **API not found:** Check `VITE_API_URL` environment variable
+- Frontend: Hosted on Vercel (free tier available)
+- Backend: Must be hosted separately (Railway/Render/Fly.io)
+- Environment variables are set per environment (Production/Preview/Development)
+- Each Vercel deployment gets a unique URL
+
+## 🎯 Next Steps
+
+1. Deploy frontend to Vercel
+2. Deploy backend to Railway/Render
+3. Set environment variables
+4. Test your live application!

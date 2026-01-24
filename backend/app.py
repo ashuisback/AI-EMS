@@ -9,6 +9,8 @@ from pydantic import BaseModel
 from typing import List, Optional
 import asyncio
 import json
+import os
+import re
 from datetime import datetime
 
 from ai.forecast import ForecastEngine
