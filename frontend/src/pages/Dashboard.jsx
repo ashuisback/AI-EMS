@@ -7,6 +7,7 @@ import ManualInputForm from '../components/ManualInputForm'
 const Dashboard = () => {
   const [state, setState] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
   const [currentMode, setCurrentMode] = useState('AUTO')
   const [modeLoading, setModeLoading] = useState(false)
   const [dispatch, setDispatch] = useState(null)
